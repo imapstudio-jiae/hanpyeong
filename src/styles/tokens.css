@@ -1,0 +1,39 @@
+:root {
+  /* Brand Colors */
+  --color-plum: #2A1626;
+  --color-plum-soft: rgba(42, 22, 38, 0.78);
+  --color-plum-muted: rgba(42, 22, 38, 0.56);
+  --color-bg-main: #F4F2F6;
+  --color-bg-sub: #EAE6EF;
+  --color-bg-paper: #FAF9FB;
+  --color-coral: #E86F52;
+  --color-coral-dark: #D05639;
+  --color-white: #FFFFFF;
+
+  /* 1px Hairline Borders */
+  --border-hairline: 1px solid rgba(42, 22, 38, 0.16);
+  --border-strong: 1px solid #2A1626;
+  --border-coral: 1px solid #E86F52;
+  --border-light: 1px solid rgba(244, 242, 246, 0.22);
+
+  /* Typography */
+  --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+
+  /* Spacing & Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 3vw, 2.75rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --header-height: 76px;
+
+  /* Sharp Right-Angle Radius (Editorial Rule) */
+  --radius-sharp: 0px;
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms var(--ease-editorial);
+  --t-med: 420ms var(--ease-editorial);
+  --t-slow: 800ms var(--ease-editorial);
+}
+
