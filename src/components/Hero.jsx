@@ -9,6 +9,7 @@ export default function Hero({ settings }) {
   const headline = settings?.hero_headline || hero.headline;
   const subline = settings?.hero_subline || hero.subline;
   const externalImageSrc = settings?.hero_image_url || hero.imageSrc;
+  const isPoster = hero.imageFit === 'contain';
 
   const [previewSrc, setPreviewSrc] = useState(externalImageSrc);
   const [isDragging, setIsDragging] = useState(false);
@@ -126,8 +127,12 @@ export default function Hero({ settings }) {
 
             {previewSrc ? (
               <figure>
-                <div className="media-box">
-                  <img src={previewSrc} alt={hero.imageAlt || '한평책빵 대표 현장 사진'} />
+                <div className={`media-box ${isPoster ? 'media-box--poster media-box--hero-poster' : ''}`}>
+                  <img
+                    src={previewSrc}
+                    alt={hero.imageAlt || '한평책빵 대표 현장 사진'}
+                    className={isPoster ? 'img--contain' : ''}
+                  />
                 </div>
 
                 {(hero.imageCaption || IS_DEV) && (

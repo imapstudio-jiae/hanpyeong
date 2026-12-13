@@ -27,8 +27,8 @@ export const ACTIVITIES_DATA = {
       title: '작가 강연 · 낭독회 & 인문콘서트',
       description:
         '초청 저자와 독자가 가까이 마주 앉아 책의 문장과 삶의 이야기를 나누는 북토크, 촛불 낭독회, 그리고 음악이 어우러지는 인문콘서트를 꾸준히 기획하고 진행합니다.',
-      image: '/images/hp/hp-activity-reading-2026-12.jpg',
-      imageAlt: '2026년 12월 나희덕 시인 초청 낭독회에서 시를 읽는 모습',
+      image: '/images/hp/hp-activity-booksigning.jpg',
+      imageAlt: '서가 앞 테이블에서 독자 책에 사인을 하고 있는 작가의 풍경',
     },
     {
       id: 'bookseller-kids-workshop',
@@ -36,7 +36,7 @@ export const ACTIVITIES_DATA = {
       description:
         '저자와 출판인이 직접 서점원이 되어 독자에게 책을 건네는 현장 캠페인부터, 그림책을 읽고 흙과 식물을 만지며 자라나는 어린이 생태 독서 워크숍까지 폭넓게 운영해 왔습니다.',
       image: '/images/hp/hp-activity-eco-workshop.jpg',
-      imageAlt: '한평책빵 앞마당에서 화분을 든 어린이들과 함께한 생태 독서 수업',
+      imageAlt: '한평책빵 마당에서 화분과 함께한 어린이 생태 독서 워크숍 풍경',
     },
   ],
 };

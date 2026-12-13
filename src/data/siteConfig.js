@@ -20,9 +20,10 @@ export const SITE_CONFIG = {
       '2014년 서울광장 한평시민책시장에서 출발해 강연, 북토크, 낭독회, 출판·문화 기획을 이어가고 있습니다.',
     ctaLabel: '진행 중인 프로그램 보기',
     ctaHref: '#programs',
-    imageSrc: '/images/hp/hp-hero-2026-12-talk.jpg',
-    imageAlt: '책장 가득한 북카페에서 열린 《요즘 어때》 북토크, 객석에 앉은 사람들',
-    imageCaption: '2026년 12월, 논현동 북카페 레벤에서 열린 《요즘 어때》 북토크',
+    imageSrc: '/images/hp/hp-hero-yojeum-poster.jpg',
+    imageAlt: '가톨릭문화원 인문콘서트 《요즘 어때? 내 마음의 안부를 묻는 시간》 공식 포스터',
+    imageCaption: '가톨릭문화원 인문콘서트 《요즘 어때?》 포스터',
+    imageFit: 'contain',
   },
 
   email: 'hanpyeong01@naver.com',
