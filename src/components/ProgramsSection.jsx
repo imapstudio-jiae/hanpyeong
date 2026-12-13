@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { PROGRAM_FILTERS, PROGRAMS_DATA } from '../data/programsData';
 
 const STATUS_BADGE_CLASS = {
@@ -10,7 +10,22 @@ const STATUS_BADGE_CLASS = {
 
 export default function ProgramsSection({ programs }) {
   const [selectedFilter, setSelectedFilter] = useState('전체');
+  const [detailItem, setDetailItem] = useState(null);
   const items = programs && programs.length > 0 ? programs : PROGRAMS_DATA.items;
+
+  useEffect(() => {
+    if (!detailItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setDetailItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [detailItem]);
 
   const filteredItems = items.filter((item) => {
     if (selectedFilter === '전체') return true;
@@ -53,9 +68,14 @@ export default function ProgramsSection({ programs }) {
           <div className="programs-grid">
             {filteredItems.map((item) => (
               <article key={item.id} className="program-card">
-                <div className="media-box">
+                <div className={`media-box ${item.imageFit === 'contain' ? 'media-box--poster' : ''}`}>
                   {item.image ? (
-                    <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" />
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt || item.title}
+                      className={item.imageFit === 'contain' ? 'img--contain' : ''}
+                      loading="lazy"
+                    />
                   ) : (
                     <div className="program-card__placeholder">한평책빵</div>
                   )}
@@ -79,7 +99,16 @@ export default function ProgramsSection({ programs }) {
                     </div>
                   </div>
 
-                  {item.linkUrl ? (
+                  {item.description ? (
+                    <button
+                      type="button"
+                      className="program-card__link program-card__link--btn"
+                      onClick={() => setDetailItem(item)}
+                    >
+                      <span>상세 · 신청 안내 보기</span>
+                      <ArrowUpRight size={15} strokeWidth={1.75} />
+                    </button>
+                  ) : item.linkUrl ? (
                     <a
                       href={item.linkUrl}
                       target="_blank"
@@ -100,6 +129,94 @@ export default function ProgramsSection({ programs }) {
           </div>
         )}
       </div>
+
+      {detailItem && (
+        <div
+          className="program-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="program-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDetailItem(null);
+          }}
+        >
+          <div className="program-modal">
+            <div className="program-modal__header">
+              <span className={`status-badge ${STATUS_BADGE_CLASS[detailItem.status] || ''}`}>
+                {detailItem.status}
+              </span>
+              <button
+                type="button"
+                className="program-modal__close"
+                aria-label="상세 안내 닫기"
+                onClick={() => setDetailItem(null)}
+              >
+                <X size={18} strokeWidth={1.75} />
+              </button>
+            </div>
+
+            <div className="program-modal__body">
+              {detailItem.image && (
+                <div
+                  className={`program-modal__media ${
+                    detailItem.imageFit === 'contain' ? 'program-modal__media--poster' : ''
+                  }`}
+                >
+                  <img
+                    src={detailItem.image}
+                    alt={detailItem.imageAlt || detailItem.title}
+                    className={detailItem.imageFit === 'contain' ? 'img--contain' : ''}
+                  />
+                </div>
+              )}
+
+              <h3 id="program-modal-title" className="program-modal__title">
+                {detailItem.title}
+              </h3>
+
+              <div className="program-modal__meta">
+                <div>
+                  <strong>일시</strong>
+                  <span>{detailItem.date || '일정 확인 중'}</span>
+                </div>
+                <div>
+                  <strong>안내</strong>
+                  <span>{detailItem.placeAndHost || '추후 공지'}</span>
+                </div>
+              </div>
+
+              <div className="program-modal__desc">{detailItem.description}</div>
+
+              {(detailItem.linkUrl || detailItem.secondaryLinkUrl) && (
+                <div className="program-modal__actions">
+                  {detailItem.linkUrl && (
+                    <a
+                      href={detailItem.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--primary"
+                    >
+                      {detailItem.linkLabel || '신청 · 상세 링크 열기'}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                  {detailItem.secondaryLinkUrl && (
+                    <a
+                      href={detailItem.secondaryLinkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--outline"
+                    >
+                      {detailItem.secondaryLinkLabel || '스마트스토어 바로가기'}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
