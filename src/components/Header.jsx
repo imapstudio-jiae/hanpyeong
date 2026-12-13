@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function Header({ activeSection }) {
@@ -7,7 +7,7 @@ export default function Header({ activeSection }) {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 720) {
         setMobileOpen(false);
       }
     };
@@ -22,24 +22,17 @@ export default function Header({ activeSection }) {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <a href="#main" className="brand-logo" aria-label="한평책빵 메인으로 이동">
+          <a href="#top" className="brand-logo" aria-label="한평책빵 처음으로">
             <img
               src={SITE_CONFIG.logoSrc}
               alt={SITE_CONFIG.logoAlt}
               className="brand-logo__mark"
             />
-            <span className="brand-logo__text">
-              <span className="brand-logo__ko">{SITE_CONFIG.brandNameKo}</span>
-              <span className="brand-logo__en">{SITE_CONFIG.brandNameEn}</span>
-            </span>
+            <span className="brand-logo__name">{SITE_CONFIG.brandName}</span>
           </a>
 
           <nav className="desktop-nav" aria-label="주 메뉴">
@@ -54,16 +47,6 @@ export default function Header({ activeSection }) {
             ))}
           </nav>
 
-          <a
-            href={SITE_CONFIG.smartstoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header-cta"
-          >
-            스마트스토어
-            <ArrowUpRight size={15} strokeWidth={1.75} />
-          </a>
-
           <button
             type="button"
             className="mobile-menu-btn"
@@ -77,17 +60,16 @@ export default function Header({ activeSection }) {
       </header>
 
       {mobileOpen && (
-        <div className="mobile-drawer" role="dialog" aria-label="모바일 내비게이션">
+        <div className="mobile-drawer" role="dialog" aria-label="모바일 메뉴">
           <nav className="mobile-drawer__nav">
             {SITE_CONFIG.navItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 className="mobile-drawer__link"
-                onClick={handleNavClick}
+                onClick={() => setMobileOpen(false)}
               >
-                <span>{item.label}</span>
-                <span className="mobile-drawer__sub">{item.labelKo}</span>
+                {item.label}
               </a>
             ))}
           </nav>
@@ -99,11 +81,10 @@ export default function Header({ activeSection }) {
               rel="noopener noreferrer"
               className="btn btn--primary"
             >
-              한평책빵 스마트스토어 바로가기
-              <ArrowUpRight size={16} />
+              스마트스토어 바로가기
             </a>
-            <a href="mailto:hanpyeong01@naver.com" className="btn btn--outline">
-              hanpyeong01@naver.com
+            <a href={`mailto:${SITE_CONFIG.email}`} className="btn btn--outline">
+              {SITE_CONFIG.email}
             </a>
           </div>
         </div>
@@ -111,4 +92,3 @@ export default function Header({ activeSection }) {
     </>
   );
 }
-

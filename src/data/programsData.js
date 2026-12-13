@@ -1,83 +1,80 @@
 /**
- * ============================================================================
- * [수정 가이드] PROGRAM 모집 및 진행 현황 데이터 (programsData.js)
- * ============================================================================
- * - status 값을 '모집 중', '예정', '종료' 중 하나로 변경하면 배지와 버튼 상태가 자동 전환됩니다.
- * - 신청 링크는 기본적으로 한평책빵 네이버 스마트스토어(https://smartstore.naver.com/hanpyeongchaegppang)로
- *   연결되며, 개별 상품 URL이 생기면 `applyUrl`만 해당 상품 주소로 교체하시면 됩니다.
- * ============================================================================
+ * 한평책빵 프로그램(강연·북토크·책시장) 목록
+ * - 공식 채널 및 공개 행사 기록에서 확인된 정보만 기재하며,
+ *   세부 일정·장소가 미확인인 항목은 '일정 확인 중' 또는 '추후 공지'로 표시합니다.
  */
-
-export const PROGRAM_STATUSES = ['전체', '모집 중', '예정', '종료'];
+export const PROGRAM_FILTERS = ['전체', '진행중', '지난 프로그램'];
 
 export const PROGRAMS_DATA = {
-  eyebrow: 'PROGRAMS & CLASSES',
-  title: '지금 참여할 수 있는\n한평책빵의 프로그램',
-  lead:
-    '모집 중인 프로그램은 신청 버튼을 통해 한평책빵 공식 네이버 스마트스토어로 바로 연결됩니다.',
-  smartstoreUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
-
-  programs: [
+  title: '프로그램',
+  description:
+    '한평책빵이 기획하고 함께하는 강연, 북토크, 인문콘서트, 독서 프로그램 소식을 모았습니다.',
+  items: [
     {
-      id: 'prog-book-expansion-salon',
-      status: '모집 중',
-      category: '작가 · 북토크',
-      title: '책 한 권의 깊이: 저자와 마주 앉는 저녁 살롱',
-      schedule: '매월 셋째 주 목요일 19:30 – 21:30',
-      target: '책을 깊이 읽고 저자와 대화 나누고 싶은 성인 독자 (선착순 15명)',
-      location: '서울 은평·오프라인 공간 및 온라인 병행',
-      description:
-        '단행본 한 권을 선정해 미리 읽고, 저자의 집필 비하인드와 책 너머의 질문을 함께 나누는 밀착형 북토크 프로그램입니다.',
+      id: 'catholic-concert-how-are-you',
+      status: '진행중',
+      title: '가톨릭문화원 인문콘서트 〈요즘 어때? 내 마음의 안부를 묻는 시간〉',
+      date: '2026. 12. 13 (일) 15:00',
+      placeAndHost: '가톨릭문화원 아트센터 신영애 실비아홀 · 신혜림 작가, 이귀란 피아니스트',
       image: '/images/20230306_153632.png',
-      cropTop: false,
-      applyUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
-      ctaLabel: '스마트스토어에서 신청하기',
+      imageAlt: '서점원 명찰을 달고 책을 소개하는 한평책빵 현장',
+      linkLabel: '인스타그램에서 소식 보기',
+      linkUrl: 'https://www.instagram.com/book1kr/',
     },
     {
-      id: 'prog-kids-ecology-reading',
-      status: '모집 중',
-      category: '어린이 교육',
-      title: '자연과 그림책이 만나는 어린이 생태 독서 워크숍',
-      schedule: '격주 토요일 오전 10:30 – 12:00',
-      target: '초등 1–4학년 어린이 (정원 10명)',
-      location: '한평책빵 제휴 야외 정원 & 스튜디오',
-      description:
-        '계절을 담은 그림책을 함께 읽고, 흙과 식물을 직접 만지며 나만의 작은 관찰 일기와 그림책을 완성하는 참여형 수업입니다.',
-      image: '/images/20230306_153726.png',
-      cropTop: false,
-      applyUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
-      ctaLabel: '스마트스토어에서 신청하기',
-    },
-    {
-      id: 'prog-book-marketing-lab',
+      id: 'kang-writing-class',
       status: '예정',
-      category: '출판 · 작가 실무',
-      title: '내 책의 독자를 만나는 기획 & 도서 마케팅 실전 워크숍',
-      schedule: '2027년 1월 중 오픈 예정 (4주 과정)',
-      target: '출간을 준비하는 예비 작가, 1인 출판사 및 문화기획자',
-      location: '온·오프라인 하이브리드 강의',
-      description:
-        '원고 기획부터 타겟 독자 설정, 현장 이벤트·SNS 홍보 전략까지 한평책빵의 12년 현장 노하우를 실전 템플릿과 함께 나눕니다.',
-      image: '/images/20230306_153759.png',
-      cropTop: false,
-      applyUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
-      ctaLabel: '스마트스토어 오픈 알림·스토어 보기',
+      title: '〈강원국의 책쓰기 수업〉 연계 글쓰기·독서 프로그램',
+      date: '일정 확인 중',
+      placeAndHost: '추후 공지 · 스마트스토어 안내 예정',
+      image: '/images/20230306_151857.png',
+      imageAlt: '한평책빵 야외 테라스와 책 테이블 풍경',
+      linkLabel: '스마트스토어 확인하기',
+      linkUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
     },
     {
-      id: 'prog-home-baking-reading',
+      id: 'author-booktalk-reading',
+      status: '예정',
+      title: '한평책빵 작가 초청 북토크 · 낭독회',
+      date: '추후 공지',
+      placeAndHost: '추후 공지 · 공식 카페·인스타그램 안내',
+      image: '/images/20230306_153310.png',
+      imageAlt: '저녁 시간 그림책을 펼치고 낭독회를 진행하는 현장',
+      linkLabel: '네이버 카페 소식 보기',
+      linkUrl: 'https://cafe.naver.com/hanpyongchaekppang',
+    },
+    {
+      id: 'humanities-lecture-choi',
       status: '종료',
-      category: '커뮤니티 · 체험',
-      title: '한평책빵 〈집빵교실〉 & 생활 인문 낭독 모임',
-      schedule: '지난 시즌 완료 (추후 재오픈 공지)',
-      target: '누구나 참여 가능한 생활 밀착 커뮤니티',
-      location: '서울혁신파크 한평책빵',
-      description:
-        '직접 반죽해 구운 따뜻한 빵과 함께 책 속 문장을 낭독하며 일상의 쉼표를 찍던 한평책빵의 대표 커뮤니티 시즌 프로그램입니다.',
-      image: '/images/20230306_152348.png',
-      cropTop: true,
-      applyUrl: 'https://smartstore.naver.com/hanpyeongchaegppang',
-      ctaLabel: '모집 종료 · 스토어 둘러보기',
+      title: '2026 한평책빵 인문학 특강 〈최대환 신부의 아르스 모리엔디와 참된 삶〉',
+      date: '2026. 09. 16 (수), 09. 23 (수) 15:30',
+      placeAndHost: '한국교회사연구소 4층 · 최대환 신부',
+      image: '/images/20230306_153759.png',
+      imageAlt: '마이크와 중계 장비를 갖추고 진행한 저자 강연 현장',
+      linkLabel: '블로그 기록 보기',
+      linkUrl: 'https://blog.naver.com/soona313',
+    },
+    {
+      id: 'kim-miok-booktalk',
+      status: '종료',
+      title: '김미옥 작가 초청 북토크',
+      date: '일정 확인 중',
+      placeAndHost: '고양 삼송 한평책빵 · 김미옥 작가',
+      image: '/images/20230306_152049.png',
+      imageAlt: '한평책빵 야외 마당과 테이블에 둘러앉아 이야기를 나누는 현장',
+      linkLabel: '네이버 카페 확인하기',
+      linkUrl: 'https://cafe.naver.com/hanpyongchaekppang',
+    },
+    {
+      id: 'night-book-camping',
+      status: '종료',
+      title: '별빛 아래 〈한평 북캠핑〉 & 야간 서점',
+      date: '일정 확인 중',
+      placeAndHost: '서울혁신파크 한평책빵 · 한평책빵',
+      image: '/images/20230306_151600.png',
+      imageAlt: '밤하늘 아래 불 켜진 한평책빵과 야외 북캠핑 텐트 풍경',
+      linkLabel: '인스타그램 아카이브 보기',
+      linkUrl: 'https://www.instagram.com/book1kr/',
     },
   ],
 };
-

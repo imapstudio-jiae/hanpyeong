@@ -1,44 +1,27 @@
-# 한평책빵 (HANPYEONG BOOKBANG) 공식 웹사이트
+# 한평책빵 (book1.kr) 공식 웹사이트
 
-2014년 서울광장 책시장에서 출발해 출판기획, 작가 에이전시, 도서 홍보마케팅, 교육 프로그램, 문화예술 기획을 아우르는 콘텐츠 기획 스튜디오 **한평책빵**의 공식 웹사이트(1차 오픈 버전)입니다.
+책을 매개로 사람과 이야기를 잇는 작은 기획 공간 **한평책빵**의 공식 웹사이트입니다.
 
----
+## Supabase 및 `/admin` 관리자 페이지 설정
 
-## 혼자서 콘텐츠/사진/프로그램 쉽게 수정하는 방법
+1. **Supabase SQL 실행**
+   - Supabase 프로젝트 대시보드 → **SQL Editor**에서 루트 폴더의 [supabase_setup.sql](supabase_setup.sql) 전체 내용을 복사해 실행합니다.
+   - `programs`, `site_settings` 테이블과 `program-images` Public Storage 버킷, 읽기/쓰기 RLS 정책이 한 번에 생성됩니다.
+2. **환경변수 설정 (`.env` / Vercel)**
+   - 로컬 개발 시 `.env.example`을 참고해 `.env` 파일을 만들고 아래 값을 입력합니다.
+   ```env
+   VITE_SUPABASE_URL=https://your-project-id.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   VITE_ADMIN_PASSWORD=관리자_비밀번호
+   ```
+   - Vercel 배포 시 프로젝트 **Settings → Environment Variables**에도 동일한 3개 키를 등록합니다.
+3. **관리자 페이지 접속 (`/admin`)**
+   - 브라우저에서 `/admin`으로 접속해 설정한 비밀번호로 로그인합니다.
+   - 최초 1회 **기본 프로그램 초기 등록** 버튼을 누르면 기존 프로그램 데이터가 DB에 저장됩니다.
 
-모든 텍스트·사진 경로·모집 상태는 `src/data/` 폴더 안에 깔끔하게 분리되어 있습니다. 화면 코드를 건드리지 않고 아래 파일들만 수정하시면 됩니다.
-
-### 1. 히어로 동영상 추가 및 공식 채널 링크 수정 (`src/data/siteConfig.js`)
-- `public/images/` 폴더에 홍보 동영상(예: `hero.mp4`)을 넣으신 뒤, `src/data/siteConfig.js`의 `hero.videoSrc`를 `'/images/hero.mp4'`로 바꾸면 첫 화면 우측 프레임에 자동 재생 영상이 나옵니다.
-- 비워두시면(`''`) `hero.slides`에 등록된 대표 현장 사진이 시네마틱하게 전환됩니다.
-
-### 2. 프로그램 모집 상태 변경 (`src/data/programsData.js`)
-- 각 프로그램의 `status` 값을 아래 세 가지 중 하나로 변경하면 배지 색상과 버튼 문구가 자동으로 바뀝니다.
-  - `'모집 중'` (코랄 강조 배지 + 스마트스토어 신청 버튼)
-  - `'예정'` (딥 플럼 배지)
-  - `'종료'` (비활성 테두리 배지)
-- 개별 스마트스토어 상품 페이지 링크가 생기면 해당 프로그램의 `applyUrl`만 교체하시면 됩니다.
-
-### 3. 프로젝트 추가 및 사진 배치 (`src/data/projectsData.js`)
-- `public/images/` 폴더에 새 사진을 추가한 뒤 `projects` 배열에 항목을 추가하세요.
-- `category`는 `'출판·작가'`, `'문학·문화'`, `'도서 마케팅'`, `'역사적 아카이브'` 중 하나를 입력하면 상단 카테고리 필터에 자동 반영됩니다.
-- 혹시 캡처 이미지 상단에 SNS 글/해시태그 바가 있는 경우 `cropTop: true`로 설정하면 상단이 깔끔하게 잘려서 노출됩니다.
-
-### 4. 연혁 및 현장 사진 수정 (`src/data/aboutData.js`)
-- `venuePhotos`에서 ABOUT 현장 사진을, `timeline`에서 연혁을 자유롭게 추가·수정하실 수 있습니다.
-
-### 5. 6대 사업 영역 문구 수정 (`src/data/businessData.js`)
-- 01.출판기획 ~ 06.커뮤니티 기획의 설명과 키워드 태그를 수정할 수 있습니다.
-
----
-
-## 개발 및 빌드 명령어
+## 개발 및 빌드
 
 ```bash
-# 로컬 미리보기 실행
 npm run dev
-
-# 배포용 정적 파일 빌드 (dist/ 폴더 생성)
 npm run build
 ```
-

@@ -1,122 +1,196 @@
-import { useState, useEffect } from 'react';
-import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { ArrowRight, ImagePlus, RefreshCw, Trash2 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
-export default function Hero() {
-  const { hero, corePillars } = SITE_CONFIG;
-  const [slideIdx, setSlideIdx] = useState(0);
+const IS_DEV = import.meta.env.DEV;
+
+export default function Hero({ settings }) {
+  const { hero } = SITE_CONFIG;
+  const headline = settings?.hero_headline || hero.headline;
+  const subline = settings?.hero_subline || hero.subline;
+  const externalImageSrc = settings?.hero_image_url || hero.imageSrc;
+
+  const [previewSrc, setPreviewSrc] = useState(externalImageSrc);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
-    if (hero.videoSrc || hero.slides.length <= 1) return undefined;
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % hero.slides.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [hero.videoSrc, hero.slides.length]);
+    setPreviewSrc(externalImageSrc);
+  }, [externalImageSrc]);
 
-  const activeSlide = hero.slides[slideIdx] || hero.slides[0];
+  const handleFileSelect = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setStatusMessage('이미지 파일(JPG, PNG, WEBP 등)만 선택할 수 있습니다.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== 'string') return;
+
+      setPreviewSrc(dataUrl);
+      setStatusMessage('');
+
+      if (!IS_DEV) return;
+
+      setIsSaving(true);
+      try {
+        const res = await fetch('/api/dev-hero-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fileName: file.name, dataUrl }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || '저장에 실패했습니다.');
+        }
+        setPreviewSrc(`${data.imageSrc}?t=${Date.now()}`);
+        setStatusMessage('대표 사진이 public/images/에 저장되었습니다.');
+      } catch (err) {
+        setStatusMessage(err.message || '사진 저장 중 오류가 발생했습니다.');
+      } finally {
+        setIsSaving(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleInputChange = (e) => {
+    const file = e.target.files?.[0];
+    handleFileSelect(file);
+    e.target.value = '';
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    handleFileSelect(file);
+  };
+
+  const handleClearImage = async () => {
+    setPreviewSrc('');
+    setStatusMessage('');
+    if (!IS_DEV) return;
+
+    setIsSaving(true);
+    try {
+      const res = await fetch('/api/dev-hero-image', { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || '삭제에 실패했습니다.');
+      }
+      setStatusMessage('대표 사진을 비웠습니다.');
+    } catch (err) {
+      setStatusMessage(err.message || '사진 비우기 중 오류가 발생했습니다.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const openPicker = () => {
+    fileInputRef.current?.click();
+  };
 
   return (
-    <section id="main" className="hero-section">
+    <section id="top" className="hero-section">
       <div className="container">
-        <div className="hero-issue-bar">
-          <span className="hero-issue-bar__vol">{SITE_CONFIG.issueLabel}</span>
-          <span>{SITE_CONFIG.foundedLabel}</span>
-        </div>
-
-        <div className="hero-grid">
+        <div className="hero-layout">
           <div className="hero-copy">
-            <div>
-              <span className="eyebrow">HANPYEONG BOOKBANG</span>
-              <h1 className="hero-title">
-                책과 작가의
-                <br />
-                <span className="hero-title__accent">확장을</span> 기획합니다.
-              </h1>
-              <p className="hero-subtitle">{SITE_CONFIG.subCopy}</p>
-              <p className="hero-identity">{SITE_CONFIG.identity}</p>
-            </div>
-
+            <h1 className="hero-title" style={{ whiteSpace: 'pre-line' }}>
+              {headline}
+            </h1>
+            <p className="hero-subtitle">{subline}</p>
             <div className="hero-actions">
-              <a href="#project" className="btn btn--primary">
-                기획 프로젝트 보기
-                <ArrowDownRight size={16} strokeWidth={1.75} />
-              </a>
-              <a href="#contact" className="btn btn--outline">
-                협업 및 강연 문의
+              <a href={hero.ctaHref} className="btn btn--primary">
+                {hero.ctaLabel}
+                <ArrowRight size={16} strokeWidth={1.75} />
               </a>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-stage">
-              {hero.videoSrc ? (
-                <video
-                  className="hero-stage__video"
-                  src={hero.videoSrc}
-                  poster={hero.posterSrc}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                />
-              ) : (
-                hero.slides.map((slide, idx) => (
-                  <img
-                    key={slide.src}
-                    src={slide.src}
-                    alt={slide.alt}
-                    className={`hero-stage__slide ${idx === slideIdx ? 'is-active' : ''}`}
-                  />
-                ))
-              )}
+          <div className="hero-media">
+            {IS_DEV && (
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                className="sr-only"
+                onChange={handleInputChange}
+              />
+            )}
 
-              <div className="hero-stage__scrim" />
-
-              {!hero.videoSrc && activeSlide && (
-                <div className="hero-stage__overlay">
-                  <div>
-                    <div className="hero-stage__caption-kicker">{activeSlide.kicker}</div>
-                    <div className="hero-stage__caption-title">{activeSlide.title}</div>
-                  </div>
-                  <div className="hero-stage__controls" aria-label="대표 사진 전환">
-                    {hero.slides.map((slide, idx) => (
-                      <button
-                        key={slide.src}
-                        type="button"
-                        aria-label={`${idx + 1}번 현장 사진 보기`}
-                        className={`hero-slide-dot ${idx === slideIdx ? 'is-active' : ''}`}
-                        onClick={() => setSlideIdx(idx)}
-                      />
-                    ))}
-                  </div>
+            {previewSrc ? (
+              <figure>
+                <div className="media-box">
+                  <img src={previewSrc} alt={hero.imageAlt || '한평책빵 대표 현장 사진'} />
                 </div>
-              )}
-            </div>
-          </div>
-        </div>
 
-        {/* 4대 핵심 사업 바로가기 카드 */}
-        <div className="core-pillars" aria-label="4대 핵심 사업 바로가기">
-          {corePillars.map((pillar) => (
-            <a
-              key={pillar.number}
-              href={`#${pillar.targetId}`}
-              className="core-pillar-card"
-            >
-              <div className="core-pillar-card__top">
-                <span className="core-pillar-card__num">{pillar.number}</span>
-                <ArrowUpRight size={18} strokeWidth={1.6} className="core-pillar-card__arrow" />
-              </div>
+                {(hero.imageCaption || IS_DEV) && (
+                  <div className="hero-media__footer">
+                    <span className="hero-media__caption">
+                      {statusMessage || hero.imageCaption}
+                    </span>
+
+                    {IS_DEV && (
+                      <div className="hero-media__tools">
+                        <button
+                          type="button"
+                          className="hero-tool-btn"
+                          onClick={openPicker}
+                          disabled={isSaving}
+                        >
+                          <RefreshCw size={13} strokeWidth={1.75} />
+                          사진 바꾸기
+                        </button>
+                        <button
+                          type="button"
+                          className="hero-tool-btn"
+                          onClick={handleClearImage}
+                          disabled={isSaving}
+                        >
+                          <Trash2 size={13} strokeWidth={1.75} />
+                          비우기
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </figure>
+            ) : IS_DEV ? (
               <div>
-                <h2 className="core-pillar-card__title">{pillar.title}</h2>
-                <p className="core-pillar-card__desc">{pillar.description}</p>
+                <button
+                  type="button"
+                  className={`hero-upload-zone ${isDragging ? 'is-dragging' : ''}`}
+                  onClick={openPicker}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragging(true);
+                  }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={handleDrop}
+                  disabled={isSaving}
+                >
+                  <ImagePlus size={26} strokeWidth={1.5} className="hero-upload-zone__icon" />
+                  <span className="hero-upload-zone__title">
+                    {isSaving ? '사진을 저장하는 중...' : '대표 사진 올리기'}
+                  </span>
+                  <span className="hero-upload-zone__hint">
+                    클릭하거나 사진 파일을 끌어다 놓으세요 (JPG · PNG · WEBP)
+                  </span>
+                </button>
+                {statusMessage && <p className="hero-upload-status">{statusMessage}</p>}
               </div>
-            </a>
-          ))}
+            ) : (
+              <div className="hero-media--empty" aria-hidden="true" />
+            )}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

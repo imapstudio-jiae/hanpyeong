@@ -4,5 +4,6 @@ dist/
 public/images/.DS_Store
 .env
 .env.*
+!.env.example
 *.local
 npm-debug.log*

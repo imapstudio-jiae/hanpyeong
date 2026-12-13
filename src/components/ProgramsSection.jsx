@@ -1,116 +1,105 @@
 import { useState } from 'react';
-import { ArrowUpRight, Calendar, MapPin, Users } from 'lucide-react';
-import { PROGRAM_STATUSES, PROGRAMS_DATA } from '../data/programsData';
+import { ArrowUpRight } from 'lucide-react';
+import { PROGRAM_FILTERS, PROGRAMS_DATA } from '../data/programsData';
 
-const STATUS_CLASS = {
-  '모집 중': 'status-badge--open',
-  '예정': 'status-badge--upcoming',
-  '종료': 'status-badge--closed',
+const STATUS_BADGE_CLASS = {
+  진행중: 'status-badge--open',
+  예정: 'status-badge--upcoming',
+  종료: 'status-badge--closed',
 };
 
-export default function ProgramsSection() {
-  const [statusFilter, setStatusFilter] = useState('전체');
+export default function ProgramsSection({ programs }) {
+  const [selectedFilter, setSelectedFilter] = useState('전체');
+  const items = programs && programs.length > 0 ? programs : PROGRAMS_DATA.items;
 
-  const filteredPrograms =
-    statusFilter === '전체'
-      ? PROGRAMS_DATA.programs
-      : PROGRAMS_DATA.programs.filter((prog) => prog.status === statusFilter);
+  const filteredItems = items.filter((item) => {
+    if (selectedFilter === '전체') return true;
+    if (selectedFilter === '진행중') return item.status === '진행중' || item.status === '예정';
+    if (selectedFilter === '지난 프로그램') return item.status === '종료';
+    return true;
+  });
 
   return (
-    <section id="program" className="section section--main">
+    <section id="programs" className="section section--white">
       <div className="container">
-        <div className="section-head-split">
-          <div>
-            <span className="eyebrow">{PROGRAMS_DATA.eyebrow}</span>
-            <h2 className="section-title" style={{ whiteSpace: 'pre-line' }}>
-              {PROGRAMS_DATA.title}
-            </h2>
-          </div>
-          <p className="section-lead">{PROGRAMS_DATA.lead}</p>
+        <div className="section-header">
+          <h2 className="section-title">{PROGRAMS_DATA.title}</h2>
+          <p className="section-desc">{PROGRAMS_DATA.description}</p>
         </div>
 
-        <div className="filter-bar">
+        <div className="program-filter-bar">
           <div className="filter-tabs" role="tablist" aria-label="프로그램 상태 필터">
-            {PROGRAM_STATUSES.map((status) => (
+            {PROGRAM_FILTERS.map((tab) => (
               <button
-                key={status}
+                key={tab}
                 type="button"
                 role="tab"
-                aria-selected={statusFilter === status}
-                className={`filter-tab ${statusFilter === status ? 'is-active' : ''}`}
-                onClick={() => setStatusFilter(status)}
+                aria-selected={selectedFilter === tab}
+                className={`filter-tab ${selectedFilter === tab ? 'is-active' : ''}`}
+                onClick={() => setSelectedFilter(tab)}
               >
-                {status}
+                {tab}
               </button>
             ))}
           </div>
-
-          <a
-            href={PROGRAMS_DATA.smartstoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header-cta"
-          >
-            스마트스토어 전체 보기
-            <ArrowUpRight size={15} />
-          </a>
+          <span className="program-count">총 {filteredItems.length}건</span>
         </div>
 
-        <div className="program-list">
-          {filteredPrograms.map((prog) => {
-            const isClosed = prog.status === '종료';
-            const isOpen = prog.status === '모집 중';
-            return (
-              <article key={prog.id} className="program-row">
-                <div className="program-meta">
-                  <span className={`status-badge ${STATUS_CLASS[prog.status] || ''}`}>
-                    {prog.status}
-                  </span>
-                  <span className="program-date">{prog.category}</span>
-                  <span className="program-place">{prog.location}</span>
+        {filteredItems.length === 0 ? (
+          <div className="program-empty">
+            해당 조건에 등록된 프로그램이 없습니다.
+          </div>
+        ) : (
+          <div className="programs-grid">
+            {filteredItems.map((item) => (
+              <article key={item.id} className="program-card">
+                <div className="media-box">
+                  {item.image ? (
+                    <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" />
+                  ) : (
+                    <div className="program-card__placeholder">한평책빵</div>
+                  )}
                 </div>
 
-                <div>
-                  <h3 className="program-info__title">{prog.title}</h3>
-                  <p className="program-info__desc">{prog.description}</p>
-                  <div className="program-info__details">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Calendar size={14} /> {prog.schedule}
+                <div className="program-card__body">
+                  <div className="program-card__top">
+                    <span className={`status-badge ${STATUS_BADGE_CLASS[item.status] || ''}`}>
+                      {item.status}
                     </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Users size={14} /> {prog.target}
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <MapPin size={14} /> {prog.location}
-                    </span>
+                    <h3 className="program-card__title">{item.title}</h3>
+                    <div className="program-card__meta">
+                      <div className="program-card__meta-row">
+                        <span className="program-card__meta-label">일시</span>
+                        <span>{item.date || '일정 확인 중'}</span>
+                      </div>
+                      <div className="program-card__meta-row">
+                        <span className="program-card__meta-label">안내</span>
+                        <span>{item.placeAndHost || '추후 공지'}</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="program-aside">
-                  <div className="media-frame">
-                    <img
-                      src={prog.image}
-                      alt={prog.title}
-                      className={prog.cropTop ? 'is-cropped-top' : ''}
-                      loading="lazy"
-                    />
-                  </div>
-                  <a
-                    href={prog.applyUrl || PROGRAMS_DATA.smartstoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`btn ${isOpen ? 'btn--coral' : isClosed ? 'btn--disabled' : 'btn--outline'}`}
-                  >
-                    {prog.ctaLabel}
-                    <ArrowUpRight size={15} />
-                  </a>
+                  {item.linkUrl ? (
+                    <a
+                      href={item.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="program-card__link"
+                    >
+                      <span>{item.linkLabel || '자세히 보기'}</span>
+                      <ArrowUpRight size={15} strokeWidth={1.75} />
+                    </a>
+                  ) : (
+                    <span className="program-card__link program-card__link--muted">
+                      세부 안내 준비 중
+                    </span>
+                  )}
                 </div>
               </article>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
 }
-

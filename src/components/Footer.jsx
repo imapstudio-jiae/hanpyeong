@@ -1,80 +1,65 @@
-import { ArrowUpRight } from 'lucide-react';
+import {
+  Instagram,
+  BookOpen,
+  ShoppingBag,
+  MessageCircle,
+  Coffee,
+  Mail,
+} from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+
+const CHANNEL_ICONS = {
+  instagram: Instagram,
+  blog: BookOpen,
+  smartstore: ShoppingBag,
+  kakao: MessageCircle,
+  cafe: Coffee,
+  email: Mail,
+};
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-grid">
-          <div>
-            <a href="#main" className="footer-logo">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a href="#top" className="brand-logo">
               <img
                 src={SITE_CONFIG.logoSrc}
                 alt={SITE_CONFIG.logoAlt}
-                className="footer-logo__mark"
+                className="brand-logo__mark"
               />
-              <span className="brand-logo__text">
-                <span className="brand-logo__ko" style={{ color: 'var(--color-bg-main)' }}>
-                  {SITE_CONFIG.brandNameKo}
-                </span>
-                <span className="brand-logo__en" style={{ color: 'rgba(244, 242, 246, 0.65)' }}>
-                  {SITE_CONFIG.brandNameEn}
-                </span>
-              </span>
+              <span className="brand-logo__name">{SITE_CONFIG.brandName}</span>
             </a>
-            <p className="footer-brand-desc">{SITE_CONFIG.identity}</p>
+            <p className="footer-brand__desc">
+              2014년 서울광장 책시장에서 출발해 책과 작가, 독자를 잇는 콘텐츠 기획 스튜디오입니다.
+            </p>
           </div>
 
-          <div>
-            <h2 className="footer-heading">SITEMAP</h2>
-            <ul className="footer-links">
-              {SITE_CONFIG.navItems.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`}>
-                    {item.label} · {item.labelKo}
-                  </a>
-                </li>
-              ))}
-              <li>
+          <nav className="footer-channels" aria-label="한평책빵 공식 채널">
+            {SITE_CONFIG.channels.map((ch) => {
+              const Icon = CHANNEL_ICONS[ch.id] || BookOpen;
+              return (
                 <a
-                  href={SITE_CONFIG.smartstoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                  key={ch.id}
+                  href={ch.href}
+                  target={ch.isEmail ? undefined : '_blank'}
+                  rel={ch.isEmail ? undefined : 'noopener noreferrer'}
+                  className="footer-channel-link"
                 >
-                  스마트스토어 <ArrowUpRight size={14} />
+                  <Icon size={15} strokeWidth={1.75} />
+                  <span>{ch.label}</span>
                 </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="footer-heading">OFFICIAL CHANNELS</h2>
-            <ul className="footer-links">
-              {SITE_CONFIG.channels.map((ch) => (
-                <li key={ch.id}>
-                  <a
-                    href={ch.href}
-                    target={ch.id === 'email' ? undefined : '_blank'}
-                    rel={ch.id === 'email' ? undefined : 'noopener noreferrer'}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
-                  >
-                    <span>{ch.name}:</span>
-                    <span style={{ opacity: 0.78 }}>{ch.value}</span>
-                    {ch.id !== 'email' && <ArrowUpRight size={13} />}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </nav>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2014–2026 HANPYEONG BOOKBANG (한평책빵). All rights reserved.</span>
-          <span>책과 작가의 확장을 기획합니다 · hanpyeong01@naver.com</span>
+          <span>© 2014–2026 한평책빵. All rights reserved.</span>
+          <span>book1.kr</span>
         </div>
       </div>
     </footer>
   );
 }
-
