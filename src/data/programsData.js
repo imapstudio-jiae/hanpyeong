@@ -92,17 +92,6 @@ export const PROGRAMS_DATA = {
       linkUrl: 'https://blog.naver.com/soona313',
     },
     {
-      id: 'kim-miok-booktalk',
-      status: '종료',
-      title: '김미옥 작가 초청 북토크',
-      date: '일정 확인 중',
-      placeAndHost: '고양 삼송 한평책빵 · 김미옥 작가',
-      image: '/images/hp/hp-program-booktalk.jpg',
-      imageAlt: '서가 앞에서 마이크를 잡고 북토크를 진행하는 작가',
-      linkLabel: '네이버 카페 확인하기',
-      linkUrl: 'https://cafe.naver.com/hanpyongchaekppang',
-    },
-    {
       id: 'night-book-camping',
       status: '종료',
       title: '별빛 아래 〈한평 북캠핑〉 & 야간 서점',
