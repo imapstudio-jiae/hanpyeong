@@ -45,6 +45,17 @@
   mix-blend-mode: multiply;
 }
 
+/* 헤더 상단: 글자 없는 책 마크 + 더 크고 진한 이름 (2026-12-15) */
+.site-header .brand-logo__mark {
+  height: 30px;
+  mix-blend-mode: normal;
+}
+
+.site-header .brand-logo__name {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
 .brand-logo__name {
   font-family: var(--font-serif);
   font-size: 1.05rem;

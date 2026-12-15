@@ -4,6 +4,8 @@
 export const SITE_CONFIG = {
   brandName: '한평책빵',
   logoSrc: '/images/logo.jpg',
+  // 헤더 전용: 글자 없이 책 마크만, 선을 굵게 다시 그린 벡터(2026-12-15)
+  logoMarkSrc: '/images/hp-logo-mark.svg',
   logoAlt: '한평책빵 로고',
 
   // 단순한 4개 상단 메뉴

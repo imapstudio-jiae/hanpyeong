@@ -28,7 +28,7 @@ export default function Header({ activeSection }) {
         <div className="container site-header__inner">
           <a href="#top" className="brand-logo" aria-label="한평책빵 처음으로">
             <img
-              src={SITE_CONFIG.logoSrc}
+              src={SITE_CONFIG.logoMarkSrc}
               alt={SITE_CONFIG.logoAlt}
               className="brand-logo__mark"
             />
